@@ -310,6 +310,61 @@ For repeatable comparisons:
 
 ---
 
+
+## Desktop GUI (Conference Demonstration)
+
+The repository includes an independent Python desktop application under `desktop_gui/` for presenting the recorded Battery Thermal Digital Twin experiments. It is a standalone research GUI and is **not integrated with Prajvix**.
+
+### GUI capabilities
+
+- Research overview with the available V1–V5 CUDA benchmark and five-seed Physics–AI summaries.
+- Thermal-field visualization from `results/thermal_map.csv`.
+- CUDA V1–V5 performance comparisons using the repository's recorded CPU, GPU, tiled, and halo benchmark results.
+- CUDA stream comparison for the available stream-count experiments.
+- Physics–AI evaluation and runtime comparison views.
+- NASA validation summary view that exposes the limitations of the supplied validation artifacts.
+- Access to Digital Twin execution options 1–6 and the documented CUDA build commands.
+
+### Windows installation and launch
+
+Run these commands from the repository root in Command Prompt or PowerShell:
+
+```powershell
+py -3 -m pip install -r desktop_gui/requirements-gui.txt
+py -3 desktop_gui/app.py
+```
+
+Alternatively, double-click:
+
+```text
+desktop_gui/run_gui.bat
+```
+
+The GUI requires Python 3.10 or newer.
+
+### Linux installation and launch
+
+```bash
+python3 -m pip install -r desktop_gui/requirements-gui.txt
+python3 desktop_gui/app.py
+```
+
+### Hardware and execution modes
+
+The desktop GUI can run on a standard Windows or Linux computer and display the experiment artifacts already stored in the repository. **Running the CUDA simulation executable requires an NVIDIA CUDA-capable GPU, a compatible NVIDIA driver, the CUDA Toolkit (`nvcc`), and a compatible host C++ compiler.** An Intel integrated GPU such as Intel HD Graphics 520 does not support NVIDIA CUDA execution. On such a system, use the GUI to present the saved results and use an NVIDIA GPU environment (for example, Google Colab with a suitable runtime) for live CUDA execution. Results generated remotely can be copied back into the corresponding repository `results/` or `ai/results/` paths for review.
+
+### Data interpretation and validation notes
+
+- The GUI visualizes the CSV artifacts included in the repository; it does not generate replacement or synthetic benchmark measurements.
+- The thermal map is a stored 256 × 256 numeric field. Its displayed values should not be assigned a physical unit unless that unit is established by the generating code or metadata.
+- The AI evaluation metrics describe scalar maximum-temperature (`Tmax`) prediction. They do not represent AI reconstruction of the complete spatial thermal field.
+- The supplied `results/NASA_validation_summary.csv` is empty, and the supplied `results/validation_summary_V1_V4.csv` marks the V1–V4 center values as outside the NASA range. The current artifacts therefore do not establish successful NASA validation.
+- The GUI is an artifact viewer and experiment launcher, not live GPU telemetry. Displayed benchmark values are recorded results and may differ from a new run.
+
+For a presentation run-through, see [`desktop_gui/CONFERENCE_DEMO_CHECKLIST.md`](desktop_gui/CONFERENCE_DEMO_CHECKLIST.md). For GUI-specific details, see [`desktop_gui/README.md`](desktop_gui/README.md).
+
+---
+
 ## 8. Physics-AI Results
 
 The AI models predict scalar maximum temperature (`T_max_C`) using four operating inputs. The residual network learns the Base MLP's training-set prediction error, and the Hybrid AI output is:
@@ -470,6 +525,14 @@ battery-thermal-cuda/
 │
 ├── plots/
 │   └── Performance and experimental plots
+│
+├── desktop_gui/
+│   ├── app.py
+│   ├── requirements-gui.txt
+│   ├── run_gui.bat
+│   ├── run_gui.sh
+│   ├── README.md
+│   └── CONFERENCE_DEMO_CHECKLIST.md
 │
 └── README.md
 ```
